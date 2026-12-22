@@ -1,0 +1,103 @@
+/* BOARD's phase-list group dimensions, with independent ROTATION ownership. */
+.rotation-group-heading{display:flex;align-items:center;position:relative;box-sizing:border-box;width:100%;height:34px;min-height:34px;flex-shrink:0;gap:0;padding:0 5px 0 4px;margin:2px 0;border:1px solid #d0d4da;border-radius:6px;background:#f0f4fa;color:#111;font-size:14px;font-weight:400;cursor:pointer}
+.rotation-group-heading button{box-sizing:border-box;border:0;background:transparent;color:inherit;height:32px;min-height:0;padding:0 3px;font:inherit;cursor:pointer}
+.rotation-group-leading{display:flex;align-items:center;gap:2px;flex:0 0 var(--rotation-group-name-offset,38px);min-width:0;align-self:stretch}
+.rotation-group-leading>.rotation-group-toggle{display:grid;place-items:center;flex:0 0 26px;width:26px;min-width:26px;margin:0;padding:0;font-size:12px;border:0;box-shadow:none}
+.rotation-group-disclosure-text{display:block;font:18px Manrope,'Yu Gothic UI',sans-serif}
+.rotation-group-disclosure-arrow{display:none;width:18px;height:18px;fill:currentColor;pointer-events:none}
+.rotation-group-grip{display:none}
+.rotation-group-name{display:flex;align-items:center;flex:1;min-width:0;text-align:left;white-space:nowrap;overflow:hidden;font-weight:400}
+.rotation-group-heading>.rotation-group-name{padding:0}
+.rotation-group-title{min-width:0;overflow:hidden;text-overflow:ellipsis}
+.rotation-group-current{margin-left:0;padding-left:8px;flex:none;font-size:12px;font-variant-numeric:tabular-nums}
+.rotation-group-heading>.rotation-group-ungroup{display:grid;place-items:center;flex:0 0 22px;width:22px;height:23px;min-height:23px;padding:0;color:#8894a4;border-radius:4px;font-family:inherit;font-size:14px;font-weight:400;line-height:normal}
+.rotation-group-heading.active,.rotation-group-heading.contains-active-rotation{background:#eaf3ff}
+.rotation-group-heading.active{border-left-color:var(--ui-focus);box-shadow:inset 2px 0 var(--ui-focus)}
+.rotation-group-heading:hover,.rotation-group-heading:has(:focus-visible){background:#e1e9f4}
+.rotation-group-heading:is(.active,.contains-active-rotation):hover{background:#dceaff}
+.rotation-group-heading.group-expanded{border-radius:6px 6px 0 0}.rotation-group-heading.active.group-expanded{border-bottom-left-radius:6px}
+.rotation-group-heading.group-expanded::before{content:"";position:absolute;left:-1px;right:-1px;top:-1px;height:var(--group-frame-height,34px);box-sizing:border-box;border:1px solid #d0d4da;border-radius:6px;pointer-events:none;z-index:2;background:linear-gradient(#d0d4da,#d0d4da) left 33px/100% 1px no-repeat;background-origin:border-box}
+#rotationList .rotation-row[hidden]{display:none}
+#rotationList .rotation-row.group-member{width:100%;box-sizing:border-box;padding-left:4px}
+#rotationList.has-groups{padding-bottom:32px}
+#rotationList.list-drop-at-end{box-shadow:inset 0 -2px #416da9}
+#rotationList .rotation-group-heading.drag-over:not(.drop-before):not(.drop-after){outline:2px solid #416da9;outline-offset:-2px}
+#rotationList .rotation-group-heading.drop-before,#rotationList .rotation-group-heading.drop-after{outline:0}
+.rotation-group-menu{display:none;flex:none;width:26px;min-width:26px;padding:0;border:0;background:transparent;color:inherit}
+.rotation-group-menu>svg{display:block;width:18px;height:18px;pointer-events:none}
+#addRotationGroup>svg{display:block;width:18px;height:18px;pointer-events:none}
+.rotation-group-heading.renaming,.rotation-row.renaming{height:auto;min-height:34px;flex-wrap:wrap;row-gap:4px;padding-bottom:4px}
+.renaming>.rotation-list-rename{box-sizing:border-box;flex:1 0 100%;width:100%;min-width:0;min-height:32px;resize:none;font:inherit;padding:5px;border:1px solid #4769b3;border-radius:4px;background:#fff;color:#111}
+.renaming>.rotation-group-menu{display:none}
+.rotation-add-confirm{flex:none;width:26px}
+.rotation-group-properties{min-height:0;overflow:auto;padding:8px}
+.rotation-group-properties[hidden],.rotation-properties-scroll[hidden],#rotationWorkspace.group-selected>section>.skill-workspace{display:none}
+.rotation-group-properties .field{display:flex;flex-direction:column;gap:4px;margin:0 0 8px;font-size:12px;color:#000}
+.rotation-group-properties textarea{width:100%;min-height:80px;resize:vertical;box-sizing:border-box;background:var(--ui-input-bg);border:1px solid var(--ui-input-line);border-radius:4px;color:#111;padding:6px;font:inherit}
+.rotation-group-overview{flex:1;min-height:0;overflow:auto;margin:8px;padding:24px;border:1px solid var(--ui-card-line);border-radius:7px;color:var(--ui-heading-text)}
+.rotation-group-overview[hidden]{display:none}
+.rotation-group-overview h3{margin-top:0;overflow-wrap:anywhere}
+.rotation-group-overview p{white-space:pre-wrap;overflow-wrap:anywhere}
+.rotation-group-overview ul{padding-left:20px}
+.rotation-group-overview li{margin:8px 0}
+.rotation-group-overview li button{text-align:left;white-space:normal;overflow-wrap:anywhere}
+.rotation-library-menu{position:fixed;z-index:300;min-width:180px;max-width:calc(100vw - 16px);max-height:calc(100dvh - 16px);overflow:auto;padding:6px;border:1px solid #ccd3df;border-radius:8px;background:#fff;color:#111;box-shadow:0 8px 24px #0003;font-size:12px}
+.rotation-library-menu[hidden]{display:none}
+.rotation-menu-action{display:flex;align-items:center;box-sizing:border-box;width:100%;min-height:30px;padding:6px 10px;border:0;border-radius:4px;background:transparent;text-align:left;color:inherit;font-size:12px}
+.rotation-menu-action:enabled:hover,.rotation-menu-action:focus-visible{background:#eaf3ff}
+.rotation-menu-separator{height:1px;margin:4px 0;background:#d0d4da}
+@media(max-width:850px){
+ .rotation-group-heading,.rotation-group-heading button{-webkit-tap-highlight-color:transparent}
+ .rotation-group-heading>.rotation-group-menu,.rotation-row>.rotation-group-menu{display:grid;place-items:center;height:28px;min-height:0;padding:4px;border-radius:4px;background:transparent}
+ .rotation-group-leading>.rotation-group-grip{display:flex;align-items:center;flex:0 0 12px;width:12px;min-width:12px;max-width:12px;height:100%;padding:0;margin:0;cursor:grab;touch-action:none;user-select:none}
+ .rotation-group-leading>.rotation-group-toggle{flex:0 0 2ch;width:2ch;min-width:2ch;touch-action:pan-y}
+ .rotation-group-disclosure-text{display:none}.rotation-group-disclosure-arrow{display:block}
+ .rotation-group-menu{touch-action:none;user-select:none;-webkit-touch-callout:none}
+ .rotation-menu-action{min-height:36px}
+}
+@media(hover:none){.rotation-group-heading:hover{background:#f0f4fa}.rotation-group-heading:is(.active,.contains-active-rotation):hover{background:#eaf3ff}}
+
+.rotation-group-heading>.rotation-group-ungroup:hover{background:#feecec;color:#b42318}
+
+.rotation-group-heading.list-row-dragging{opacity:.4}.rotation-group-heading.drop-before::after,.rotation-group-heading.drop-after::after{content:"";position:absolute;left:4px;right:4px;height:3px;background:var(--ui-heading);z-index:20;pointer-events:none}.rotation-group-heading.drop-before::after{top:0}.rotation-group-heading.drop-after::after{bottom:0}.list-reordering .rotation-group-heading{touch-action:none}
+
+#rotationList .rotation-number{flex:0 0 4ch;font-size:12px;text-align:center}.rotation-group-heading.renaming>.rotation-group-ungroup{display:none}.rotation-group-heading.renaming>.rotation-add-cancel{display:inline-flex}.rotation-add-confirm{display:inline-flex;align-items:center;justify-content:center;flex:0 0 22px;width:22px;min-width:22px;height:23px;min-height:23px;padding:0;border:1px solid transparent;border-radius:4px;background:transparent;color:#111;font-size:14px;line-height:1}@media(max-width:850px){.rotation-group-heading>.rotation-group-ungroup{display:none}.rotation-group-heading.renaming>.rotation-add-cancel{display:inline-flex}}
+
+/* Phase-list row controls ported from BOARD; ROTATION owns the selectors and state. */
+#rotationList{display:flex;flex-direction:column;row-gap:4px}
+#rotationList .rotation-row{flex:0 0 34px;row-gap:9px}
+#rotationList .rotation-row[aria-current="true"]:hover{background:#dceaff}
+#rotationList .rotation-row:focus-visible{outline:2px solid var(--ui-focus);outline-offset:-2px}
+#rotationList .rotation-number{display:flex;align-items:center;justify-content:center;color:#000}
+#rotationList .rotation-delete{display:flex;align-items:center;justify-content:center;flex:none;box-sizing:border-box;width:22px;min-width:22px;height:23px;min-height:23px;padding:0;border:1px solid transparent;border-radius:4px;background:transparent;font-weight:700;line-height:1;color:#111}
+#rotationList .rotation-delete{margin-left:0;font-size:16px;color:#8b94a3}
+#rotationList .rotation-row:is(:hover,:focus-within) .rotation-delete{color:#17212c}
+#rotationList .rotation-delete:enabled:hover{background:#feecec;color:#b42318}
+.rotation-list-grip{display:none}
+.rotation-group-grip svg,.rotation-list-grip svg{display:block;width:10px;height:16px;pointer-events:none}
+#rotationList .rotation-row.renaming{flex-basis:auto;row-gap:4px}
+@media(max-width:850px){
+ #rotationList .rotation-row{column-gap:9px}
+ #rotationList .rotation-row[aria-current="true"]{height:auto;flex-basis:auto}
+ #rotationList .rotation-row[aria-current="true"] .rotation-name{white-space:normal;overflow:visible;text-overflow:clip;overflow-wrap:anywhere;line-height:23px}
+ #rotationList .rotation-number{flex:0 0 36px;width:36px;min-width:36px;max-width:36px;align-self:stretch;justify-content:flex-start;gap:2px}
+ .rotation-list-grip{display:flex;align-items:center;justify-content:center;flex:0 0 12px;width:12px;height:100%;min-height:28px;color:#7a8492;touch-action:none;cursor:grab}
+ #rotationList .rotation-delete{display:none}
+ #rotationList .rotation-row>.rotation-group-menu{flex:0 0 28px;width:28px;min-width:28px;height:28px;margin-left:auto;color:#33445f}
+}
+@media(hover:none){#rotationList .rotation-row:hover{background:transparent}#rotationList .rotation-row[aria-current="true"]:hover{background:#eaf3ff}}
+
+/* BOARD phase-list scrolling and inline name editing. */
+#rotationWorkspace .rotation-list-scroll{padding:0 calc(15px + var(--rotation-scroll-clearance,8px)) 0 8px}
+#rotationList .rotation-row,#rotationList .rotation-name{cursor:grab}
+#rotationList .rotation-row.renaming{padding-top:4px;padding-bottom:4px;row-gap:6px}
+#rotationList .rotation-row .rotation-list-rename{min-height:23px;padding:2px 5px;font:inherit;font-size:inherit;font-weight:inherit;line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere;overflow:hidden;cursor:text}
+.rotation-add-menu-trigger{position:relative}.rotation-add-caret{position:absolute;right:0;bottom:1px;font-size:9px;line-height:1;pointer-events:none}
+#rotationList .rotation-add-draft :is(.rotation-add-confirm,.rotation-add-cancel){display:inline-flex;align-items:center;justify-content:center;flex:none;width:22px;min-width:22px;height:23px;min-height:23px;padding:0;margin-left:0;color:#111;font-size:14px}
+@media(max-width:850px){#rotationWorkspace .rotation-list-scroll{padding:0 4px}#rotationList .rotation-row.renaming{padding-top:6px;padding-bottom:6px}}
+
+#rotationAddMenu{min-width:132px;padding:5px;border-color:#999;border-radius:7px;box-shadow:0 8px 24px #0009;font-size:14px;color:#000;user-select:none;-webkit-touch-callout:none}
+#rotationAddMenu>.rotation-menu-action{display:block;min-height:0;padding:8px 10px;font-size:14px;font-weight:400;color:#000}
+#rotationAddMenu>.rotation-add-close{display:none}
+@media(max-width:850px){#rotationAddMenu>.rotation-add-close{display:block}}
+@media(pointer:coarse){#rotationAddMenu>.rotation-menu-action{min-height:44px}}

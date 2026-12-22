@@ -1,0 +1,178 @@
+/* 本ツール内の共通UI。BOARDの現行値を参照し、実装ファイルは独立させる。 */
+:root{--ui-font:"Segoe UI Variable","Segoe UI","Yu Gothic UI",sans-serif;--ui-bg:#e7e7e7;--ui-text:#222;--ui-heading:#293c66;--ui-heading-text:#33445f;--ui-surface:#fff;--ui-card-line:#ccd3df;--ui-heading-bg:#eef2f7;--ui-button-line:#d0d4da;--ui-input-bg:#f8fafc;--ui-input-line:#d5dce6;--ui-input-height:28px;--ui-label-gap:4px;--ui-field-gap:8px;--ui-focus:#4769b3}
+body{font-family:var(--ui-font);color:var(--ui-text)}
+button,input,select,textarea{font-family:inherit}button:disabled,input:disabled,select:disabled{cursor:not-allowed}
+:focus-visible{outline-color:var(--ui-focus)}
+.brand small,.brand-version,.section-title{font-family:var(--ui-font)}
+main{grid-template-columns:270px minmax(0,1fr);gap:14px}
+main>aside,main>section{color:#000;border-color:var(--ui-card-line);border-radius:7px}
+.body{padding:8px}
+.ui-panel{background:var(--ui-surface);border:1px solid var(--ui-card-line);border-radius:7px;overflow:hidden}
+.ui-panel>h3{display:flex;align-items:center;flex:none;gap:6px;min-width:0;height:36px;min-height:36px;margin:0;padding:0 6px 0 11px;background:var(--ui-heading-bg);border-bottom:1px solid var(--ui-button-line);color:var(--ui-heading-text);font-size:14px;font-weight:700}
+.ui-panel-toggle{display:grid;place-items:center;align-self:center;flex:none;width:26px;min-width:26px;height:26px;min-height:26px;padding:0;margin:0;border:0;border-radius:4px;background:transparent;color:inherit;font-size:14px;font-weight:700}
+.ui-panel>h3>.ui-panel-label{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ui-panel-disclosure{display:grid;place-items:center;flex:none;width:26px;height:26px;font:600 14px/26px monospace}
+.ui-panel>h3:has(>.ui-panel-label:hover,>.ui-panel-toggle:is(:hover,:focus-visible)){background:var(--ui-focus);border-bottom-color:var(--ui-focus);color:#fff}.ui-panel-toggle:is(:hover,:focus-visible){background:transparent}.ui-panel-toggle:focus-visible{outline:2px solid var(--ui-focus);outline-offset:-2px}
+.ui-panel-body{display:flex;flex:1;flex-direction:column;min-width:0;min-height:0;padding-block:8px;overflow:hidden}.ui-panel-body[hidden]{display:none}
+.ui-panel.is-collapsed{flex:0 0 36px;min-height:36px;max-height:36px}.ui-panel.is-collapsed>h3{border-bottom-color:transparent}
+.ui-panel>h3 .heading-add{font-weight:400;line-height:18px;background:var(--ui-heading-bg);border-color:var(--ui-button-line);color:var(--ui-heading-text)}
+.rotation-properties-scroll,.parameter-scroll{padding:8px}
+.rotation-properties .field,.parameter-scroll .field,.reference-picker .field{gap:var(--ui-label-gap);margin:0 0 var(--ui-field-gap);font-size:12px;font-weight:400;line-height:1.2;color:#000}
+.rotation-properties .field:last-child{margin-bottom:0}
+:is(.rotation-properties-scroll,.parameter-scroll,.reference-picker) :is(input,select){box-sizing:border-box;width:100%;min-width:0;height:var(--ui-input-height);min-height:var(--ui-input-height);max-height:var(--ui-input-height);padding:3px 8px;border:1px solid var(--ui-input-line);border-radius:6px;background:var(--ui-input-bg);color:#000;font-family:inherit;font-size:14px;font-weight:400;line-height:normal}
+:is(.rotation-properties-scroll,.parameter-scroll,.reference-picker) :is(input,select):focus-visible{outline:2px solid var(--ui-focus);outline-offset:1px}
+:is(.rotation-properties-scroll,.parameter-scroll,.reference-picker) input[type="number"]{padding-inline:4px}
+:is(.rotation-properties-scroll,.parameter-scroll,.reference-picker) :is(input,select):disabled{opacity:.45}
+.rotation-row,.character-row{height:34px;min-height:34px;gap:4px;margin:2px 0;padding:0 5px 0 4px;border:1px solid transparent;border-radius:6px;color:#111;font-size:14px;line-height:normal}
+:is(.rotation-row,.character-row)[aria-current="true"]{background:#eaf3ff;border-left-color:var(--ui-focus);box-shadow:inset 2px 0 var(--ui-focus);color:#17200c}
+:is(.rotation-row,.character-row)[aria-current="true"] .rotation-name{font-weight:700}
+.rotation-number{font-family:inherit;font-size:12px;color:#111}
+.row-delete{font-weight:400;color:#7891b3}
+.skill-workspace{grid-template-columns:252px minmax(0,1fr)}
+.action{height:34px;min-height:34px;color:#000}.action[aria-pressed="true"]{border-color:var(--ui-focus);background:#eaf3ff}.action-scroll>.hint,#infoEmpty{color:#000}
+.action-pane h3,.action-info-pane h3,.parameter-card h3{color:var(--ui-heading-text)}
+#toggleLibrary,#toggleCharacters{width:26px;min-width:26px;height:26px;min-height:26px;padding:0;border:1px solid #fff;border-radius:6px;background:var(--ui-heading);color:#fff;font-size:14px;font-weight:400;line-height:14px}
+#toggleLibrary svg,#toggleCharacters svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#closeCharactersPhone svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.rotation-manager>h2,.character-manager>h2{gap:6px;padding-right:7px}
+.header-history-actions button{font-family:var(--ui-font)}
+header.top{grid-template-columns:270px auto minmax(0,1fr);column-gap:14px}
+.section-toggle{padding:0}.section-toggle svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.action-switch-heading{color:var(--ui-heading-text)}
+.file-actions>button{display:flex;align-items:center;justify-content:flex-start;gap:8px;height:34px;min-height:34px;padding:0 15px 0 8px;border:1px solid #999;border-radius:6px;background:#fff;color:#111;font-size:14px;font-weight:400;-webkit-tap-highlight-color:transparent}
+.file-actions>button svg{width:20px;height:20px;flex:none}
+.file-actions>button:is(:hover,:focus-visible,[aria-expanded="true"]){background:var(--ui-focus);border-color:var(--ui-focus);color:#fff}
+.ui-popup-menu{display:flex;z-index:1000;flex-direction:column;gap:0;width:220px;max-width:calc(100vw - 20px);max-height:calc(100dvh - 80px);overflow:auto;margin:0;padding:5px;border:1px solid #999;border-radius:6px;background:#fff;color:#111;box-shadow:0 5px 14px #0003}
+#fileMenu{position:absolute;right:16px;top:calc(100% + 4px)}
+#rotationActionMenu{position:fixed}
+.rotation-scroll.placement-ready .track{cursor:crosshair}
+.menu-shortcut{float:right;margin-left:20px;color:inherit;opacity:.65}
+.ui-popup-menu>.menu-delete:is(:hover,:focus-visible,:active){background:#feecec;color:#b42318}
+.ui-popup-menu[hidden]{display:none}
+.ui-popup-menu>button{display:block;flex:none;width:100%;height:34px;min-height:34px;margin:0;padding:8px 10px;border:0;border-radius:4px;background:transparent;color:#000;font:inherit;font-size:14px;font-weight:400;text-align:left;box-shadow:none}
+.ui-popup-menu>button:is(:hover,:focus-visible,:active){background:var(--ui-focus);color:#fff;outline:none}
+.ui-menu-separator{height:1px;flex:none;margin:4px 2px;background:#c7c7c7}
+.ui-popup-menu>.ui-menu-close,.ui-menu-close-separator{display:none}
+@media(max-width:850px){
+ .file-actions>button{display:grid;place-items:center;justify-content:center;gap:0;width:36px;height:36px;min-height:36px;padding:0}
+ .file-actions>button svg{width:22px;height:22px}
+ .file-label{display:none}
+ #fileMenu{right:10px;width:260px;max-height:calc(100dvh - 70px)}
+ .ui-popup-menu>button{height:40px;min-height:40px;padding:0 9px}
+ .ui-popup-menu>.ui-menu-close{display:block;padding:8px 10px}
+ .ui-menu-close-separator{display:block;margin:4px 0}
+}
+:is(#importDialog,#jobChangeDialog,#sectionReferenceDialog){border-color:#999;color:#111}
+.import-buttons button{min-height:34px;border-radius:6px}
+.ui-panel>h3 .heading-add:enabled:hover{background:var(--ui-focus);border-color:var(--ui-focus);color:#fff}
+.parameter-scroll .hint{color:#64748b}.job-parameters dt{color:#64748b}.job-parameters dd{color:#000}
+@media(max-width:850px){
+ :root{--ui-input-height:40px}
+ main,main.library-collapsed{grid-template-columns:minmax(0,1fr);gap:0}main>aside,main>section{border-radius:0}#rotationWorkspace>section{border:0}
+ header.top{grid-template-columns:minmax(0,1fr) auto auto;column-gap:6px;border-bottom:0}
+ :is(.rotation-properties-scroll,.parameter-scroll,.reference-picker) :is(input,select){padding-top:4px;padding-bottom:4px}
+ .rotation-properties-scroll{padding:8px}
+ .rotation-properties h3,.rotation-list-panel h3,.rotation-manager>h2{font-size:14px}
+ .rotation-row,.character-row{font-size:14px}.rotation-number{font-size:12px}
+ .skill-workspace{grid-template-columns:minmax(0,1fr)}
+ #toggleLibrary,#toggleCharacters{display:none}
+ #characterWorkspace.library-phone-open>#closeCharactersPhone{padding:0;border:0;border-radius:5px;background:transparent}
+ #closeCharactersPhone svg{width:24px;height:24px;stroke-width:3.5}
+ .action-sidebar .ui-panel>h3{display:none}
+}
+
+/* 採用アイコン。外側透過・円内クリスタル面。タイトル高さと操作位置を維持。 */
+.brand{grid-template-columns:30px max-content auto;column-gap:11px}.brand-caption{display:contents}.brand small,.brand-version{align-self:baseline}
+.brand-icon{grid-column:1;grid-row:1/3;align-self:center;width:30px;height:30px;object-fit:contain}
+.brand h1{grid-column:2/4}.brand small{grid-column:2}.brand-version{grid-column:3}
+@media(max-width:850px){.brand{grid-template-columns:30px minmax(0,1fr);column-gap:7px}.brand-icon{width:30px;height:30px}.brand h1{grid-column:2;grid-row:1}.brand-caption{grid-column:2;grid-row:2;display:flex;align-items:baseline;gap:5px;min-width:0}.brand-caption small{flex:0 1 auto;letter-spacing:.05em}.brand-caption .brand-version{flex:none}}
+
+.rotation-board{display:flex;flex-direction:column;min-width:0;min-height:0;overflow:hidden}
+
+
+
+.rotation-toast{position:fixed;box-sizing:border-box;width:max-content;text-align:center;bottom:56px;left:50%;transform:translateX(-50%);background:rgba(0,0,0,.7);color:#e8d59e;padding:5px 18px;border-radius:24px;font-size:14px;line-height:1.5;font-weight:700;opacity:0;transition:opacity .2s;pointer-events:none;max-width:calc(100vw - 24px);overflow-wrap:anywhere;z-index:2147483647;margin:0}
+.rotation-toast.show{opacity:1}
+
+/* 区間内の参照選択ボタン。 */
+.section-reference-button{display:flex;align-items:center;justify-content:center;flex:none;width:24px;min-width:24px;height:24px;min-height:24px;padding:2px;background:#eef2f7;border:1px solid #d0d4da;border-radius:4px;color:#33445f;font-size:14px}
+.section-reference-button[data-reference="true"]{color:#2367b0;border-color:#7fa6d1;background:#eaf3ff}
+.section-reference-button svg{display:block;width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+
+#referencePreview{white-space:pre-wrap;overflow-wrap:anywhere}.reference-picker .import-buttons{flex-wrap:wrap}
+
+/* BOARDのリストと同じ行上下の挿入線。両一覧で1つのスタイルを使う。 */
+:is(.rotation-row,.character-row){position:relative;touch-action:pan-y}:is(.rotation-row,.character-row).list-row-dragging{opacity:.4}:is(.rotation-row,.character-row).drop-before::before,:is(.rotation-row,.character-row).drop-after::after{content:"";position:absolute;left:4px;right:4px;height:3px;background:var(--ui-heading);z-index:20;pointer-events:none}:is(.rotation-row,.character-row).drop-before::before{top:0}:is(.rotation-row,.character-row).drop-after::after{bottom:0}.list-reordering{user-select:none}.list-reordering :is(.rotation-row,.character-row){touch-action:none}
+
+/* About dialog: fixed heading and a single scrolling reading area. */
+.tool-info-dialog{width:min(760px,calc(100vw - 24px));max-width:calc(100vw - 24px);max-height:calc(100dvh - 24px);box-sizing:border-box;padding:0;border:1px solid #999;border-radius:10px;background:#fff;color:#222}
+.tool-info-dialog[open]{display:flex;flex-direction:column}
+.tool-info-dialog::backdrop{background:#0006}
+.tool-info-heading{display:flex;align-items:center;justify-content:space-between;gap:16px;flex:none;padding:16px 20px;border-bottom:1px solid #ddd}
+.tool-info-heading h2{display:block;min-height:0;height:auto;margin:0;padding:0;border:0;background:transparent;color:inherit;box-shadow:none;font-size:14px;line-height:1.7}
+.tool-info-body{flex:1 1 auto;min-height:0;overflow:auto;padding:16px 20px;font-size:14px;line-height:1.7;overflow-wrap:anywhere}
+.tool-info-body h3{margin:20px 0 8px;font-size:14px}
+.tool-info-body p{margin:8px 0;color:#5f5f5f}
+.tool-info-body a{color:#334f86;text-decoration:underline}
+.tool-copyright{white-space:nowrap}
+@media(max-width:850px){.tool-info-heading,.tool-info-body{padding:12px}}
+
+/* One toolbar owns button dimensions at every width. Narrow headings use two rows. */
+.rotation-heading{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:8px;height:36px;min-height:36px;padding:0 8px;overflow:hidden}
+.rotation-heading-label{display:flex;align-items:center;gap:4px;min-width:0;overflow:hidden;white-space:nowrap}
+.rotation-heading-label>span{flex:none}
+.rotation-heading #rotationTitle{flex:1 1 0;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:14px}
+.rotation-toolbar{display:flex;align-items:center;gap:8px;flex:none;margin:0}
+.rotation-view-toolbar{display:flex;align-items:center;gap:6px;flex:none;box-sizing:border-box;height:26px;padding:0 5px;margin:0;border:1px solid #fff;border-radius:6px;background:var(--ui-heading);color:#fff;font-size:14px;font-weight:400;line-height:normal}
+.rotation-view-toolbar>button{display:flex;align-items:center;justify-content:center;flex:none;box-sizing:border-box;width:22px;min-width:auto;height:24px;min-height:24px;padding:0;margin:0;border:0;border-radius:4px;background:var(--ui-heading);color:#fff;font-size:20px;font-weight:400;line-height:1}
+.rotation-view-toolbar>button:disabled{opacity:.45}
+.rotation-view-toolbar>button:enabled:is(:hover,:focus-visible){background:var(--ui-focus)}
+.rotation-view-toolbar #rotationZoomOut{font-size:0;line-height:0}
+.rotation-view-toolbar #rotationZoomOut::before{content:'';display:block;width:11px;height:1px;background:currentColor}
+.rotation-view-toolbar #rotationZoomReset{width:auto;padding:0 3px;gap:1px;background:transparent;font-size:14px;line-height:normal}
+.rotation-view-toolbar #rotationZoomReset:enabled:is(:hover,:focus-visible){background:var(--ui-focus)}
+#rotationZoomValue{display:flex;align-items:center;gap:inherit}
+#rotationZoomNumber{min-width:3ch;font-variant-numeric:tabular-nums;text-align:center}
+@media(max-width:850px){.rotation-view-toolbar{gap:0;height:28px;min-height:28px;padding:1px 3px;border-radius:5px}.rotation-view-toolbar>button{min-width:22px;min-height:24px}.rotation-view-toolbar #rotationZoomReset{min-width:auto;padding:0 1px;gap:0}#rotationZoomNumber{line-height:1}.rotation-view-toolbar>button:enabled:hover{background:var(--ui-heading)}.rotation-view-toolbar #rotationZoomReset:enabled:hover{background:transparent}.rotation-view-toolbar>button:enabled:active,.rotation-view-toolbar #rotationZoomReset:enabled:active{background:var(--ui-focus)}}
+.rotation-heading .summary{margin:0;font-size:12px;white-space:nowrap}
+@media(max-width:650px){.rotation-heading{grid-template-columns:minmax(0,1fr) auto;grid-template-rows:32px 32px;height:68px;min-height:68px;gap:0 8px}.rotation-heading-label{grid-column:1;grid-row:1}.rotation-heading-label>span{font-size:11px}.rotation-heading #rotationTitle{font-size:11px}.rotation-heading .summary{grid-column:2;grid-row:1;font-size:10px}.rotation-toolbar{grid-column:1/-1;grid-row:2;justify-self:end}}
+
+/* BOARD's resize bar: 6px grey grip, blue feedback, expanded touch hit area. */
+.rotation-pane-resize{flex:0 0 6px;height:6px;min-height:auto;cursor:ns-resize;touch-action:none;background:#ddd;border-radius:3px;user-select:none;outline:none}
+.rotation-pane-resize[hidden]{display:none}
+.rotation-pane-resize:is(:hover,:focus-visible,.resizing){background:#4769b3}
+@media(max-width:850px){.rotation-pane-resize{position:relative;flex-basis:20px;height:20px;min-height:20px;background:transparent}.rotation-pane-resize::before{content:'';position:absolute;left:0;right:0;top:7px;height:6px;border-radius:3px;background:#ddd;pointer-events:none}.rotation-pane-resize:is(:hover,:focus-visible,.resizing){background:transparent}.rotation-pane-resize:is(:hover,:focus-visible,.resizing)::before{background:#4769b3}}
+
+/* Current BOARD phase-property body: one vertical inset, stable scroll clearance. */
+.rotation-manager .rotation-properties>.ui-panel-body{padding-block:0}
+.rotation-manager .rotation-properties-scroll{display:flex;flex-direction:column;flex:1 1 0%;gap:var(--ui-field-gap);margin:8px 0;padding:0 8px;scrollbar-gutter:auto;overflow-x:hidden}
+.rotation-manager .rotation-properties-scroll>.field{display:flex;flex-direction:column;flex:none;gap:0;margin:0;font-size:14px;line-height:normal}
+.rotation-manager .rotation-properties-scroll>.field>label{display:block;margin:0 0 var(--ui-label-gap);font-size:12px;font-weight:400;line-height:1.2;color:#000}
+@media(min-width:851px){.rotation-manager .rotation-properties-scroll{padding-right:calc(15px + var(--rotation-scroll-clearance,8px));scrollbar-gutter:stable}}
+
+/* BOARD object-list / inspector surfaces; action data and phone view switching stay local. */
+.action-sidebar .ui-panel-body{padding:8px 0 8px 8px}
+.action-scroll,.action-info-scroll{padding:0 calc(12px + var(--action-scroll-clearance,8px)) 0 0;scrollbar-gutter:stable}
+#palette{display:flex;flex-direction:column;gap:4px;min-width:0}
+.action-row{margin:2px 0;gap:0;flex:none}
+.action-pane .action{box-sizing:border-box;flex:none;height:34px;min-height:34px;max-height:34px;gap:3px;padding:2px 4px;border:1px solid transparent;border-radius:6px;background:transparent;color:#000;font-size:14px;font-weight:400;text-align:left}
+.action-pane .action:hover{background:#f0f4fa;color:#17212c}
+.action-pane .action[aria-pressed="true"]{border-color:transparent;border-left-color:var(--ui-focus);box-shadow:inset 2px 0 var(--ui-focus);background:#eaf3ff;color:#17212c}
+.action-pane .action[aria-pressed="true"]:hover{background:#dceaff}
+.action-pane .action:focus-visible{outline:2px solid var(--ui-focus);outline-offset:-2px}
+.action-pane .action>.icon{width:20px;height:20px}
+.action-pane .action>span:last-child{flex-wrap:nowrap;overflow:hidden}
+.action-name{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.action-pane .action small{flex:none}
+#palette>.category{flex:none;margin:8px 0 0;color:var(--ui-heading-text);font-size:12px}
+#palette>.category:first-child{margin-top:0}
+.action-info-scroll{font-size:12px;line-height:1.7}
+.action-info-scroll #infoContent{display:flex;flex-direction:column;gap:8px}
+.action-info-scroll #infoContent[hidden]{display:none}
+.action-info-scroll p{margin:0}
+.action-info-scroll .detail-heading{gap:8px;align-items:center}
+@media(max-width:850px){.action-sidebar .ui-panel-body{padding:8px}.action-scroll,.action-info-scroll{padding:0;scrollbar-gutter:auto}.action-info-scroll{font-size:12px}.action-info-scroll .detail-heading{gap:8px}}
+@media(hover:none){.action-pane .action:hover{background:transparent}.action-pane .action[aria-pressed="true"]:hover{background:#eaf3ff}}
+
+/* BOARDのスマホ盤面と同じ見出し高さ・内側余白。 */
+@media(max-width:850px){.rotation-heading{grid-template-columns:minmax(0,1fr) auto;grid-template-rows:28px minmax(0,1fr);height:var(--phone-rotation-heading-height,64px);min-height:var(--phone-rotation-heading-height,64px);padding:2px 8px 4px;gap:2px 8px}.rotation-heading-label{grid-column:1;grid-row:1}.rotation-heading .summary{grid-column:2;grid-row:1;font-size:10px}.rotation-toolbar{grid-column:1/-1;grid-row:2;justify-self:end;align-self:start;margin-top:0}#openLibraryPhone{grid-column:1;grid-row:2;justify-self:start;align-self:start;margin:0}}
