@@ -1,0 +1,39 @@
+main[hidden],#characterBody[hidden]{display:none}
+.file-actions{display:flex;align-items:center;gap:6px}
+#workspaceMode{display:grid;place-items:center;box-sizing:border-box;flex:none;width:26px;min-width:26px;height:26px;min-height:26px;padding:3px;margin-left:2px;margin-right:auto;border:1px solid currentColor;border-radius:5px;background:transparent;color:inherit;transition:background-color .12s ease}#workspaceMode[hidden]{display:none}#workspaceMode svg{display:block;width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.rotation-manager>h2>.library-label,.character-manager>h2>.library-label{box-sizing:border-box;flex:0 0 84px;width:84px;white-space:nowrap}
+body[data-workspace="xhb"][data-simulator-tab="parameters"] .header-history-actions{visibility:hidden}
+.character-manager>.body{gap:8px}.character-manager>h2{gap:4px;padding-right:5px}
+.character-manager .library-label{flex:1}.character-manager .rotation-properties{flex:none;max-height:none;min-height:0}
+.character-row{display:flex;align-items:center;cursor:pointer}.character-row:hover{background:#f0f4fa}.character-row[aria-current="true"]{background:#eaf3ff;border-left-color:#293c66;box-shadow:inset 2px 0 #293c66}
+#addCharacter,#toggleCharacters,#closeCharactersPhone{display:grid;place-items:center;flex:none;width:26px;min-width:26px;height:26px;min-height:26px;padding:3px}
+#addCharacter{font-size:18px;background:#eef2f7}#toggleCharacters{border:0;background:transparent;color:inherit;font-size:22px}
+#characterSaveStatus{font-size:10px;font-weight:400;white-space:nowrap}
+#characterWorkspace.library-collapsed .character-manager{align-self:start;border:0}#characterWorkspace.library-collapsed .character-manager .library-label,#characterWorkspace.library-collapsed #characterSaveStatus{display:none}
+#characterWorkspace.library-collapsed #toggleCharacters{transform:rotate(180deg)}
+
+.parameter-workspace{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding:8px;min-height:0;flex:1}
+.parameter-card{display:flex;flex-direction:column;min-height:0;min-width:0;overflow:hidden}
+.parameter-card>h3{display:flex;align-items:center;flex:none}
+.parameter-scroll{overflow:auto;min-height:0;flex:1}.parameter-scroll input,.parameter-scroll select{min-width:0}
+.character-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 12px}.character-fields .field{min-width:0}
+.parameter-scroll .hint{margin:8px 0}.dps-result{margin:20px 0;padding:16px;border:1px solid #d0d4da;border-radius:6px;background:#f7f9fc}.dps-result strong{display:block;font-size:28px;margin-top:8px}.dps-result p{margin:0;overflow-wrap:anywhere}#dpsDescription{line-height:1.7;font-size:13px}
+.parameter-tabs,#closeCharactersPhone,#charactersBackdrop{display:none}
+@media(max-width:850px){.file-actions{gap:4px}body[data-workspace="xhb"][data-simulator-tab="parameters"] header.top{grid-template-columns:minmax(0,1fr) auto}body[data-workspace="xhb"][data-simulator-tab="parameters"] .header-history-actions{display:none}
+#characterWorkspace{grid-template-columns:minmax(0,1fr);position:relative}#characterWorkspace>.character-manager{display:none}#characterWorkspace.library-phone-open>.character-manager{display:flex;position:absolute;inset:0 28px 0 0;z-index:20;width:calc(100% - 28px);height:100%;border:0;border-radius:0;background:#e7e7e7;box-shadow:4px 0 16px #0004}#characterWorkspace.library-phone-open .library-label{display:block}
+#toggleCharacters{display:none}
+#characterWorkspace.library-phone-open>#closeCharactersPhone{display:grid;position:absolute;top:-4px;right:0;z-index:22;width:28px;height:44px;border:0;background:transparent;color:#fff;font-size:28px}#characterWorkspace.library-phone-open>#charactersBackdrop{display:block;position:absolute;inset:0;z-index:19;border:0;border-radius:0;background:#0006;width:100%;height:100%;padding:0}
+.parameter-tabs{display:flex;flex:none;gap:6px;padding:8px 8px 0}.parameter-tabs button{flex:1;min-height:30px;padding:4px;font-size:12px}.parameter-tabs button[aria-pressed="true"]{background:#293c66;color:#fff}.parameter-workspace{grid-template-columns:minmax(0,1fr)}#characterWorkspace[data-phone-tab="parameters"] #dpsCard,#characterWorkspace[data-phone-tab="dps"] #parametersCard{display:none}.character-manager>.body{padding:8px}.character-fields{gap:0 8px}}
+
+.dps-result small{display:block;margin-top:6px;color:#697589;font-size:12px}#dpsBreakdown{font-size:12px;margin:14px 0}#dpsBreakdown summary{cursor:pointer;color:#315e96}.dps-table{border-collapse:collapse;width:100%;margin-top:8px}.dps-table th,.dps-table td{padding:6px 4px;text-align:right;border-bottom:1px solid #dce1e8}.dps-table th:first-child,.dps-table td:first-child{text-align:left}
+
+.job-parameters{margin-top:10px;border-top:1px solid #dce1e8;padding-top:10px}.job-parameters h4{margin:0 0 10px;font-size:12px}.job-parameters dl{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 12px;margin:0;font-size:12px}.job-parameters dt{color:#697589}.job-parameters dd{margin:0;font-variant-numeric:tabular-nums}
+
+#jobParameters>div,#jobParameters>details{margin-bottom:18px}#jobParameters details>summary{cursor:pointer;color:#315e96;font-size:12px;margin-bottom:10px}#jobParameters dl{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}#jobParameters dd{text-align:right;overflow-wrap:anywhere}#jobParameters details p{font-size:12px;line-height:1.7;overflow-wrap:anywhere}
+/* キャラクターの右ペイン切り替え。管理ビューは同じDOMを保持する。 */
+#characterWorkspace>section[hidden]{display:none}#copyCharacterStats{align-self:flex-start;min-height:28px;font-size:12px;padding:4px 8px;margin-bottom:12px}:is(#characterStatsDialog,#characterJobDialog){width:min(460px,calc(100% - 24px));max-height:85dvh;overflow:auto;padding:20px;border:1px solid var(--ui-card-line);border-radius:8px;color:var(--ui-text)}:is(#characterStatsDialog,#characterJobDialog)::backdrop{background:#14203777}:is(#characterStatsDialog,#characterJobDialog) h3{margin:0 0 12px;font-size:16px}#characterStatsDialog select{width:100%;min-width:0}#characterStatsDialog p,#characterJobDialog p{line-height:1.6}#duplicateCharacter{font-size:18px}#xhbOpenLibrary svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#xhbOpenLibrary{display:none}
+
+/* BOARDキャンバスのクリスタル配色。シミュレーターのペイン帯のみ。 */
+body[data-workspace="xhb"] #characterWorkspace h2{background:#a8d8f5;color:#183149;box-shadow:inset 0 -1px #72a9ce}body[data-workspace="xhb"] #characterWorkspace h2 button{background:transparent;color:#183149;border-color:#6585a3}body[data-workspace="xhb"] #characterWorkspace h2 button:is(:hover,:focus-visible,:active,[aria-pressed="true"]){background:#8ec6ec;color:#183149}body[data-workspace="xhb"] #characterWorkspace h2 :is(strong,span){color:inherit}
+
+@media(min-width:851px){main.library-collapsed #workspaceMode{display:none}}
