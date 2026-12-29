@@ -41,11 +41,7 @@
 .rotation-group-overview ul{padding-left:20px}
 .rotation-group-overview li{margin:8px 0}
 .rotation-group-overview li button{text-align:left;white-space:normal;overflow-wrap:anywhere}
-.rotation-library-menu{position:fixed;z-index:300;min-width:180px;max-width:calc(100vw - 16px);max-height:calc(100dvh - 16px);overflow:auto;padding:6px;border:1px solid #ccd3df;border-radius:8px;background:#fff;color:#111;box-shadow:0 8px 24px #0003;font-size:12px}
-.rotation-library-menu[hidden]{display:none}
-.rotation-menu-action{display:flex;align-items:center;box-sizing:border-box;width:100%;min-height:30px;padding:6px 10px;border:0;border-radius:4px;background:transparent;text-align:left;color:inherit;font-size:12px}
-.rotation-menu-action:enabled:hover,.rotation-menu-action:focus-visible{background:#eaf3ff}
-.rotation-menu-separator{height:1px;margin:4px 0;background:#d0d4da}
+.rotation-library-menu{position:fixed}
 @media(max-width:850px){
  .rotation-group-heading,.rotation-group-heading button{-webkit-tap-highlight-color:transparent}
  .rotation-group-heading>.rotation-group-menu,.rotation-row>.rotation-group-menu{display:grid;place-items:center;height:28px;min-height:0;padding:4px;border-radius:4px;background:transparent}
@@ -53,7 +49,6 @@
  .rotation-group-leading>.rotation-group-toggle{flex:0 0 2ch;width:2ch;min-width:2ch;touch-action:pan-y}
  .rotation-group-disclosure-text{display:none}.rotation-group-disclosure-arrow{display:block}
  .rotation-group-menu{touch-action:none;user-select:none;-webkit-touch-callout:none}
- .rotation-menu-action{min-height:36px}
 }
 @media(hover:none){.rotation-group-heading:hover{background:#f0f4fa}.rotation-group-heading:is(.active,.contains-active-rotation):hover{background:#eaf3ff}}
 
@@ -95,9 +90,4 @@
 .rotation-add-menu-trigger{position:relative}.rotation-add-caret{position:absolute;right:0;bottom:1px;font-size:9px;line-height:1;pointer-events:none}
 #rotationList .rotation-add-draft :is(.rotation-add-confirm,.rotation-add-cancel){display:inline-flex;align-items:center;justify-content:center;flex:none;width:22px;min-width:22px;height:23px;min-height:23px;padding:0;margin-left:0;color:#111;font-size:14px}
 @media(max-width:850px){#rotationWorkspace .rotation-list-scroll{padding:0 4px}#rotationList .rotation-row.renaming{padding-top:6px;padding-bottom:6px}}
-
-#rotationAddMenu{min-width:132px;padding:5px;border-color:#999;border-radius:7px;box-shadow:0 8px 24px #0009;font-size:14px;color:#000;user-select:none;-webkit-touch-callout:none}
-#rotationAddMenu>.rotation-menu-action{display:block;min-height:0;padding:8px 10px;font-size:14px;font-weight:400;color:#000}
-#rotationAddMenu>.rotation-add-close{display:none}
-@media(max-width:850px){#rotationAddMenu>.rotation-add-close{display:block}}
-@media(pointer:coarse){#rotationAddMenu>.rotation-menu-action{min-height:44px}}
+@media(max-width:850px){.rotation-group-heading:is(:hover,:has(:focus-visible)){background:#f0f4fa}.rotation-group-heading:is(.active,.contains-active-rotation):is(:hover,:has(:focus-visible)){background:#eaf3ff}}

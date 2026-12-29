@@ -2,30 +2,34 @@
 // 順送り練習の理論計画と進行。DOM・実時間・保存を持たない。
 window.RotationRhythm=(()=>{
  function bindingNames(id,job=RotationPracticeJobs.defaultJob){return RotationPracticeJobs.get(job)?.bindingNames(id)||[];}
- function compile(rotation,library,profile){
+ function compile(rotation,library,profile,options={}){
   if(!rotation)throw Error('ローテーションを選択してください。');if(rotation.job!==profile.job)throw Error('ローテーション練習は同じジョブを選択してください。');const adapter=RotationPracticeJobs.get(profile.job);if(!adapter)throw Error('選択中のジョブは操作練習に未対応です。');const actions=new Map(adapter.actions.map(a=>[a.id,a])),names=new Map(adapter.actions.map(a=>[a.name,a]));
   const timing=RotationPracticeJobs.timing(profile);if(timing.error)throw Error(timing.error);
-  const raw=RotationSections.expand(rotation.entries,rotation,library);if(raw.some(e=>e.type==='unknown'))throw Error('未定義アクションがあるため練習できません。配置を確認してください。');if(raw.length>3000)throw Error('試作の練習対象は3000件までです。');
-  const bound=new Set(profile.sets.flatMap(set=>[...set.L,...set.R]).filter(Boolean).flatMap(id=>adapter.bindingNames(id)));
+  const raw=RotationSections.expand(rotation.entries,rotation,library);const unknown=raw.find(e=>e.type==='unknown');if(unknown){options.onEntry?.(unknown);throw Error('未定義アクションがあるため練習できません。配置を確認してください。');}if(raw.length>3000)throw Error('試作の練習対象は3000件までです。');
+  const bound=new Set((profile.sets||[]).flatMap(set=>[...set.L,...set.R]).filter(Boolean).flatMap(id=>adapter.bindingNames(id)));
   const notes=[];let cursor=0,end=0,section=rotation.sectionTitle||'区間1',sectionNumber=1;
-  const simulation=RotationPracticeJobs.create(profile);
+  const simulation=RotationPracticeJobs.create(profile,options.modelOptions||{});
   for(const entry of raw){
+   options.onEntry?.(entry);
    if(entry.type==='break'){section=entry.sectionTitle||'区間'+(++sectionNumber);continue;}
    if(entry.type==='wait'){const at=Math.max(cursor,simulation.snapshot().gcdUntil,simulation.snapshot().cast?.end||0);cursor=at+2.5;simulation.advance(cursor);notes.push({index:notes.length,name:'待機',actionId:'wait',type:'wait',at,completeAt:cursor,seconds:2.5,section});end=cursor;continue;}
    if(entry.type==='item'){for(let step=0;step<4;step++){const state=simulation.snapshot();cursor=Math.max(cursor,state.lockUntil,state.cast?.end||0);simulation.advance(cursor);if(simulation.snapshot().lockUntil<=cursor+1e-8)break;}notes.push({index:notes.length,name:'＊＊の＊薬Gx',actionId:'item',type:'item',at:cursor,section,detail:entry.detail});notes.at(-1).completeAt=cursor;end=cursor;continue;}
    if(!actions.has(entry.actionId))throw Error('練習未対応のアクション：'+entry.name);
    // 詠唱完了で新しい硬直が発生し、置換先も変わるため、進めた後に待ち時間を再評価する。
-   for(let step=0;step<8;step++){const before=simulation.view(entry.actionId);cursor=Math.max(cursor,simulation.snapshot().time+before.wait);simulation.advance(cursor);if(simulation.view(entry.actionId).wait<=.00001)break;}
-   const resolved=simulation.resolve(entry.actionId),source=actions.get(entry.actionId);
+   let plannedId=entry.actionId;
+   if(options.onWait){const view=simulation.view(plannedId),state=simulation.snapshot();const ordinary=Math.max(0,actions.get(plannedId)?.type==='gcd'?state.gcdUntil-state.time:0,(state.cast?.end||0)-state.time,state.lockUntil-state.time);if(view.cooldown>ordinary+.01)options.onWait(entry,view.cooldown-ordinary);}
+   for(let step=0;step<8;step++){plannedId=simulation.planInput?.(entry.actionId)??entry.actionId;const before=simulation.view(plannedId);cursor=Math.max(cursor,simulation.snapshot().time+before.wait);simulation.advance(cursor);if(simulation.view(plannedId).wait<=.00001)break;}
+   plannedId=simulation.planInput?.(entry.actionId)??entry.actionId;
+   const resolved=simulation.resolve(plannedId),source=actions.get(plannedId);if(!source)throw Error('計画中のアクションを確認できません。');
    if(!adapter.acceptsResolved(source,resolved))throw Error('「'+source.name+'」の条件が合いません。この位置で使える技は「'+resolved+'」です。');
-   const result=simulation.input(entry.actionId);if(!result.ok||result.queued)throw Error('「'+source.name+'」を実行できません：'+(result.message||'タイミングを確認してください。'));
+   const result=simulation.input(plannedId);if(!result.ok||result.queued)throw Error('「'+source.name+'」を実行できません：'+(result.message||'タイミングを確認してください。'));
    const action=names.get(result.name),state=simulation.snapshot();notes.push({index:notes.length,name:result.name,actionId:action.id,type:action.type,at:cursor,section,detail:action});
    notes.at(-1).completeAt=state.cast?.end??cursor;end=notes.at(-1).completeAt;
    if(end>3600)throw Error('試作の練習時間は60分までです。リキャスト待ちも確認してください。');
   }
   if(!notes.length)throw Error('練習するアクションがありません。');
-  const missing=[...new Set(notes.filter(n=>n.type!=='wait'&&!bound.has(n.name)).map(n=>n.name))];if(missing.length)throw Error('クロスホットバーへ登録してください：'+missing.join('・'));
-  return {job:profile.job,title:rotation.title,notes,duration:end-notes[0].at,speed:timing.speed,assumed:timing.assumed};
+  const missing=[...new Set(notes.filter(n=>n.type!=='wait'&&!bound.has(n.name)).map(n=>n.name))];if(!options.skipBindings&&missing.length)throw Error('クロスホットバーへ登録してください：'+missing.join('・'));
+  const modelOptions=simulation.replayOptions?.();return {job:profile.job,title:rotation.title,notes,duration:end-notes[0].at,speed:timing.speed,assumed:timing.assumed,...(modelOptions?{modelOptions:structuredClone(modelOptions)}:{})};
  }
  function session(plan){const job=plan.job||RotationPracticeJobs.defaultJob,adapter=RotationPracticeJobs.get(job);if(!adapter)throw Error('練習ジョブが未登録です。');const names=new Map(adapter.actions.map(a=>[a.name,a]));let index=0,wrong=0,startedAt=null,finishedAt=null,last='最初の技を実行すると計測を始めます。',lastSource=null,lastRejected='',cast=null,waitUntil=null;const results=plan.notes.map(()=>({status:'pending'})),recentSources=new Set(),previousSources=new Set();
   function reject(message){wrong++;last=message;}
