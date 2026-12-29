@@ -1,0 +1,30 @@
+'use strict';
+(()=>{
+ const h=RotationCheckCaster,b=h.build(PictomancerData,{pre:(e,name,type)=>{if(type==='gcd'&&e.state.hammerStage&&!['ハンマースタンプ','ハンマーブラッシュ','ハンマーポリッシュ'].includes(name))e.state.hammerUnknown=true;}});
+ function paint(e){if(h.timed(e,'色反転').active&&!e.state.black){e.state.black=1;return;}h.gain(e,'white',1,5,'ホワイトペイント');}
+ function colorStage(e){const three=h.timed(e,'色魔法3実行可'),two=h.timed(e,'色魔法2実行可');return three.active?3:two.active?2:1;}
+ const rgb=[['レッドファイア','グリーンエアロ','ブルーウォータ'],['レッドファイラ','グリーンエアロラ','ブルーウォタラ']],cmy=[['シアンブリザド','イエローストーン','マゼンタサンダー'],['シアンブリザラ','イエローストンラ','マゼンタサンダラ']];
+ for(const [sub,sets]of [[false,rgb],[true,cmy]])for(const names of sets)names.forEach((name,i)=>b.spell(name,{cast:sub?2.3:1.5,gcd:sub?3.3:2.5,mp:sub?400:300,attack:true,before:e=>{const active=h.timed(e,'サブトラクティブパレット').active;if(active!==sub){if(active)h.replaced(e,cmy[0][colorStage(e)-1]);e.stop('condition.missing','検査条件内でサブトラクティブパレットがありません。');}const stage=colorStage(e);if(stage!==i+1){if(stage>1)h.replaced(e,names[stage-1]);e.stop('condition.missing','検査条件内で色魔法'+(i+1)+'実行可がありません。');}}},e=>{e.clearBuff('色魔法2実行可');e.clearBuff('色魔法3実行可');if(i<2)e.setBuff('色魔法'+(i+2)+'実行可',30);else{paint(e);if(!sub)h.gain(e,'palette',25,100,'パレットゲージ');}if(sub)h.consume(e,'サブトラクティブパレット');}));
+ b.add('サブトラクティブパレット',{recast:1},e=>{if(h.timed(e,'サブトラクティブパレット').active)e.stop('condition.already-active','サブトラクティブパレットが既に有効です。');if(h.timed(e,'サブトラクティブパレット実行可').active)e.stop('effect.unverified','イマジンスカイによるゲージ消費軽減の詳細は未検証です。','Warning');if(colorStage(e)!==1)e.stop('combo.unverified','色魔法の派生途中でパレットを切り替えた場合の継続は未検証です。','Warning');if(h.timed(e,'色反転').active)e.stop('effect.unverified','色反転を保持したままの再付与・ペイント上書きは未検証です。','Warning');h.spend(e,'palette',50,'パレットゲージ');e.setBuff('サブトラクティブパレット',Infinity,3);e.setBuff('色反転',Infinity);if(e.state.white){e.state.white--;e.state.black=1;}});
+ b.spell('ホワイトホーリー',{mp:300,attack:true},e=>{if(h.timed(e,'色反転').active)h.replaced(e,'ブラックコメット');h.spend(e,'white',1,'ホワイトペイント');});
+ b.spell('ブラックコメット',{mp:400,gcd:3.3,attack:true},e=>{e.requireBuff('色反転');h.spend(e,'black',1,'ブラックペイント');h.consume(e,'色反転');});
+ b.spell('レインボードリップ',{cast:4,gcd:6,attack:true,before:e=>{if(e.state.rainbowUnknown)e.stop('area.unverified','フィールド内の実行回数によるレインボードリップの無詠唱化・短縮GCDは未検証です。','Warning');}},paint);
+ function motif(name,canvas,value,extra=()=>{}){b.spell(name,{cast:e=>{if(e.state.combat===null)e.stop('combat.unverified','戦闘状態によるモチーフの詠唱時間を確認できません。','Warning');return e.state.combat?3:0;},gcd:4,fixed:true},e=>{if(e.state.canvas[canvas])e.stop('canvas.occupied','検査条件内でキャンバスに「'+e.state.canvas[canvas]+'」が既に描かれています。');extra(e);e.state.canvas[canvas]=value;});}
+ const animals=['ポンポン','ウィング','クロー','ファング'];
+ animals.forEach((animal,i)=>{
+  motif('ピクト'+animal,'animal',animal,e=>{if(e.state.animalNext!==i)h.replaced(e,'ピクト'+animals[e.state.animalNext]);});
+  b.add('イマジン'+animal,{recast:40,charges:3,cooldownKey:'animal',attack:true},e=>{if(e.state.canvas.animal!==animal)e.stop('canvas.missing','検査条件内で「'+animal+'」が描かれていません。');e.state.canvas.animal=null;e.state.animalNext=(i+1)%4;if(i===1)e.setBuff('モーグリ描画',Infinity);if(i===3){if(h.timed(e,'モーグリ描画').active)e.stop('effect.unverified','モーグリ描画を保持したままの4種完成時の上書きは未検証です。','Warning');e.setBuff('マディーン描画',Infinity);}});
+ });
+ for(const [name,key]of [['モーグリストリーム','モーグリ描画'],['マディーンレトリビューション','マディーン描画']])b.add(name,{recast:30,cooldownKey:'portrait',attack:true},e=>{if(name==='モーグリストリーム'&&h.timed(e,'マディーン描画').active)h.replaced(e,'マディーンレトリビューション');h.consume(e,key);});
+ motif('ピクトハンマー','weapon','ハンマー',e=>{if(h.timed(e,'ハンマー実行可').active)e.stop('condition.already-active','ハンマー実行可の間は新しいハンマーを描けません。');});
+ b.add('イマジンハンマー',{recast:60,charges:2},e=>{h.combat(e);if(e.state.canvas.weapon!=='ハンマー')e.stop('canvas.missing','検査条件内でハンマーが描かれていません。');e.state.canvas.weapon=null;e.setBuff('ハンマー実行可',30,3);e.state.hammerStage=1;e.state.hammerUnknown=false;});
+ ['ハンマースタンプ','ハンマーブラッシュ','ハンマーポリッシュ'].forEach((name,i)=>b.spell(name,{attack:true},e=>{e.requireBuff('ハンマー実行可');if(e.state.hammerUnknown)e.stop('combo.unverified','別のGCDを挟んだハンマー派生の継続は未検証です。','Warning');if(e.state.hammerStage!==i+1)h.replaced(e,['','ハンマースタンプ','ハンマーブラッシュ','ハンマーポリッシュ'][e.state.hammerStage]);h.consume(e,'ハンマー実行可');e.state.hammerStage=i===2?0:i+2;}));
+ motif('ピクトスカイ','scape','スカイ');
+ b.add('イマジンスカイ',{recast:120},e=>{h.combat(e);if(e.state.canvas.scape!=='スカイ')e.stop('canvas.missing','検査条件内でスカイが描かれていません。');e.state.canvas.scape=null;e.setBuff('サブトラクティブパレット実行可',30);e.setBuff('スタープリズム実行可',30);e.state.rainbowUnknown=true;e.warn('area.unverified','フィールドの内外・5回の消費は未検証です。領域外としてヘイストを加算せず、レインボー派生は未確定として扱います。');});
+ b.spell('スタープリズム',{attack:true},e=>h.consume(e,'スタープリズム実行可'));
+ b.add('テンペラコート',{recast:120},e=>{e.setBuff('テンペラコート',10);e.warn('target.unchecked','被弾によるバリア消滅・リキャスト短縮は未検証です。');});
+ b.add('テンペラグラッサ',{recast:1},e=>{e.requireBuff('テンペラコート');e.stop('target.unchecked','被弾でテンペラコートが消滅しているか確認できません。','Warning');});
+ b.add('スマッジ',{recast:20,lock:.8},e=>e.warn('target.unchecked','移動方向・バインドは未検証です。'));h.roles(b);
+ for(const [name,next]of [['ピクトアニマル','ピクトポンポン等の現在のモチーフ'],['イマジンアニマル','描画した動物のイマジン'],['ピクトウェポン','ピクトハンマー'],['イマジンウェポン','イマジンハンマー'],['ピクトスケープ','ピクトスカイ'],['イマジンスケープ','イマジンスカイ']])b.add(name,{},e=>h.replaced(e,next));
+ RotationCheckJobs.register('pictomancer',{source:'https://jp.finalfantasyxiv.com/jobguide/pictomancer/',sourcePatch:'7.5',checked:'2026-12-29',ruleRevision:'pictomancer-1',coverage:['色魔法派生・パレット／白黒ペイントの獲得消費','キャンバス描画／保持／消費と動物順・ポートレート','ハンマー3段・戦闘条件・フィールド依存の分離'],premise:' ピクトマンサー：Patch 7.5／Lv100、MP10000・ゲージ／ペイント0・キャンバス空・動物はポンポンから・非戦闘・チャージ満タン。命中を仮定。通常GCD／詠唱はSpS比、モチーフは固定4秒GCD／戦闘中3秒詠唱・非戦闘は無詠唱。色魔法の派生をST／範囲で共有し、サブ切替途中の継続は未検証。動物イマジンは共有3チャージ。フィールド内外・ヘイスト・5回消費・レインボー短縮GCDとサブ無料化は未検証、領域外の近似時計で依存位置にWarning。バリアの被弾消滅・短縮も未検証。MPは自然／継続回復なしの下限。対象・回復／支援・威力は未検証。硬直0.6秒／移動0.8秒／詠唱後0.1秒も近似。',check:context=>RotationCheckEngine.run(context,{actions:b.actions,initial:()=>({...h.initial(),palette:0,white:0,black:0,canvas:{animal:null,weapon:null,scape:null},animalNext:0,hammerStage:0,hammerUnknown:false,rainbowUnknown:false})})});
+})();

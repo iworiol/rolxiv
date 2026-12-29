@@ -12,7 +12,15 @@ window.RotationEnvironment=(()=>{
   const [a,b]=parts.map(Number);
   return a===127||a===10||a===192&&b===168||a===172&&b>=16&&b<=31||a===169&&b===254;
  }
- const local=isLocalURL(window.location.href),phone=matchMedia('(max-width:850px)');
+ // 操作練習を優先するため、全環境でダメージ表示を一時停止。計算APIと保存値は保持。
+ const damageDisplayEnabled=false;
+ document.documentElement.dataset.rotationDamage=damageDisplayEnabled?'on':'off';
+ const local=isLocalURL(window.location.href);
  document.documentElement.dataset.rotationEnvironment=local?'local':'public';
- return Object.freeze({get simulatorEnabled(){return local&&!phone.matches},isLocalURL});
+ function toolsEntryURL(value=window.location.href){
+  const url=new URL(value);
+  if(['http:','https:'].includes(url.protocol)&&isLocalURL(url.href)&&/^\/tools\/ROTATION_OF_LIGHT_XIV\/tool\/(?:index\.html)?$/.test(url.pathname))return new URL('/tools/TOOLS_OF_LIGHT_XIV/tool/index.html',url).href;
+  return 'https://iworiol.github.io/tolxiv/';
+ }
+ return Object.freeze({get simulatorEnabled(){return local},damageDisplayEnabled,isLocalURL,toolsEntryURL});
 })();

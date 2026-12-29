@@ -18,5 +18,5 @@ window.RotationSections=(()=>{
  // 読込互換のみ。旧copyOfを同一ライブラリの安定ID参照へ正規化する。
  function convertLegacyCopies(library){const plans=[];for(const r of library){ensureIds(r.entries,r);const sections=models(r.entries,r);for(const s of sections){if(s.owner.copyOf===undefined)continue;const source=sections.find(other=>other.key===s.owner.copyOf);if(typeof s.owner.copyOf!=='string'||!source||source===s||source.owner.copyOf!==undefined||s.actions.length||s.owner.sectionRef)throw Error('旧区間コピーの参照先が不正です');plans.push({owner:s.owner,ref:{rotationId:r.id,sectionId:source.owner.sectionId}});}}for(const p of plans){p.owner.sectionRef=p.ref;delete p.owner.copyOf;}return plans.length>0;}
  function resolvedActions(library,rotationId,sectionId){const r=library.find(r=>r.id===rotationId),section=r&&models(r.entries,r).find(s=>s.owner.sectionId===sectionId);if(!section)throw Error('参照先の区間がありません。');return resolve(section,r,library);}
- return {models,valid,expand,reorder,setLibrary,ensureIds,metadata,hasReferences,libraryError,canReference,resolvedActions,convertLegacyCopies};
+ return {models,resolve,valid,expand,reorder,setLibrary,ensureIds,metadata,hasReferences,libraryError,canReference,resolvedActions,convertLegacyCopies};
 })();

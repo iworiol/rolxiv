@@ -1,19 +1,40 @@
 'use strict';
+// 見出しの入力判定と押下表示だけを共有し、開閉／切替状態は呼出し元が所有する。
+window.RotationHeading=(()=>{
+ function bind({surface,title,collapse,change=null,onToggle,onSwitch=()=>{}}){
+  surface.classList.add('ui-disclosure-heading');title.classList.add('ui-disclosure-title');collapse.classList.add('ui-disclosure-toggle');title.role='button';title.tabIndex=0;
+  surface.onclick=event=>{if(!event.target.closest('button,a,input,textarea,select,[contenteditable="true"]'))onToggle();};
+  collapse.onclick=onToggle;title.onkeydown=event=>{if(!event.isComposing&&(event.key==='Enter'||event.key===' ')){event.preventDefault();onToggle();}};
+  if(change){change.classList.add('ui-heading-switch');change.onclick=onSwitch;}
+ }
+ let pressed=null;
+ function clear(){pressed?.node.classList.remove('ui-heading-pressed');pressed?.control?.classList.remove('ui-heading-control-pressed');pressed=null;}
+ document.addEventListener('pointerdown',event=>{
+  if(event.pointerType!=='touch')return;clear();const surface=event.target.closest('.ui-disclosure-heading,.ui-disclosure-summary,.ui-inline-disclosure');if(!surface)return;
+  const control=event.target.closest('button,a,input,textarea,select,[contenteditable="true"]');if(control&&!control.matches('.ui-disclosure-toggle,.ui-heading-switch'))return;if(control?.disabled)return;
+  const node=control?.matches('.ui-heading-switch')?control:surface;pressed={node,control:control?.matches('.ui-disclosure-toggle')?control:null,id:event.pointerId,x:event.clientX,y:event.clientY};node.classList.add('ui-heading-pressed');pressed.control?.classList.add('ui-heading-control-pressed');
+ },true);
+ document.addEventListener('pointermove',event=>{if(pressed&&event.pointerId===pressed.id&&Math.hypot(event.clientX-pressed.x,event.clientY-pressed.y)>10)clear();},true);
+ for(const name of ['pointerup','pointercancel'])document.addEventListener(name,clear,true);window.addEventListener('blur',clear);matchMedia('(max-width:850px)').addEventListener('change',clear);
+ for(const summary of document.querySelectorAll('details>summary'))summary.classList.add(summary.matches('.character-property-group>summary,#xhbSettings>summary')?'ui-disclosure-summary':'ui-inline-disclosure');
+ return Object.freeze({bind});
+})();
 // 共通カードの見出しと一時的な開閉だけを所有。保存データやリスト内容には触れない。
 (()=>{
  const media=matchMedia('(max-width:850px)'),cards=[];
  for(const [index,card]of [...document.querySelectorAll('.ui-panel')].entries()){
   const heading=card.querySelector(':scope>h3');if(!heading)continue;
+  if(card.classList.contains('rotation-properties'))heading.classList.add('ui-properties-heading');
   const label=document.createElement('span');label.className='ui-panel-label';
   for(const node of [...heading.childNodes])if(node.nodeType===Node.TEXT_NODE||!(node instanceof Element)||!(node.matches('button')||node.querySelector('button')))label.append(node);
   const title=label.textContent.trim(),button=document.createElement('button');button.type='button';button.className='ui-panel-toggle';
-  const disclosure=document.createElement('span');disclosure.className='ui-panel-disclosure';disclosure.setAttribute('aria-hidden','true');button.append(disclosure);heading.prepend(label);heading.append(button);label.style.cursor='pointer';label.onclick=()=>button.click();
+  const disclosure=document.createElement('span');disclosure.className='ui-panel-disclosure';disclosure.setAttribute('aria-hidden','true');button.append(disclosure);heading.prepend(label);heading.append(button);
   const body=document.createElement('div');body.className='ui-panel-body';body.id='ui-panel-body-'+index;
   for(const node of [...card.childNodes])if(node!==heading)body.append(node);card.append(body);button.setAttribute('aria-controls',body.id);
-  const state={card,button,body,disclosure,title,collapsed:false};cards.push(state);
-  button.onclick=()=>{state.collapsed=!state.collapsed;sync(state);};sync(state);
+  const state={card,button,body,disclosure,label,title,collapsed:false};cards.push(state);
+  RotationHeading.bind({surface:heading,title:label,collapse:button,onToggle:()=>{state.collapsed=!state.collapsed;sync(state);}});label.setAttribute('aria-controls',body.id);sync(state);
  }
- function sync(state){const collapsed=state.collapsed&&!(media.matches&&state.card.closest('.action-sidebar'));state.card.classList.toggle('is-collapsed',collapsed);state.body.hidden=collapsed;state.button.setAttribute('aria-expanded',String(!collapsed));state.button.setAttribute('aria-label',state.title+(collapsed?'を開く':'を閉じる'));state.disclosure.textContent=collapsed?'＋':'−';state.card.dispatchEvent(new Event('rotation-panel-toggle',{bubbles:true}));}
+ function sync(state){const collapsed=state.collapsed&&!(media.matches&&state.card.closest('.action-sidebar'));state.card.classList.toggle('is-collapsed',collapsed);state.body.hidden=collapsed;for(const node of [state.label,state.button]){node.setAttribute('aria-expanded',String(!collapsed));node.setAttribute('aria-label',state.title+(collapsed?'を開く':'を閉じる'));}state.disclosure.textContent=collapsed?'＋':'−';state.card.dispatchEvent(new Event('rotation-panel-toggle',{bubbles:true}));}
  media.addEventListener('change',()=>cards.forEach(sync));
  const arrow=direction=>'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+(direction==='left'?'M15 5l-7 7 7 7':'M9 5l7 7-7 7')+'"/></svg>';
  document.getElementById('xhbOpenLibrary').innerHTML=arrow('right');document.getElementById('toggleCharacters').innerHTML=arrow('left');document.getElementById('closeCharactersPhone').innerHTML=arrow('left');
@@ -22,7 +43,7 @@
 // 通知の表示・寿命・位置のみを所有。保存状態は見出しにも残す。
 window.RotationNotice=(()=>{
  const toast=document.getElementById('editNotice');let timer;
- function position(){if(!toast.classList.contains('show'))return;const dialog=document.querySelector('dialog[open]');const viewport=dialog||(!document.getElementById('xhbWorkspace').hidden?(document.getElementById('parameterPane').hidden?document.querySelector('.xhb-scroll'):document.getElementById('parameterPane')):document.querySelector('.rotation-scroll'));const r=viewport?.getBoundingClientRect();if(!r)return;const left=Math.max(0,r.left),right=Math.min(innerWidth,r.right),bottom=Math.min(innerHeight,r.bottom);toast.style.left=(left+right)/2+'px';toast.style.bottom=Math.max(12,innerHeight-bottom+12)+'px';toast.style.maxWidth=Math.max(100,right-left-24)+'px';}
+ function position(){if(!toast.classList.contains('show'))return;const dialog=document.querySelector('dialog[open]');const viewport=dialog||document.querySelector('#xhbWorkspace.touch-training .sequence-board')||(!document.getElementById('xhbWorkspace').hidden?document.querySelector('.xhb-scroll'):document.querySelector('.rotation-scroll'));const r=viewport?.getBoundingClientRect();if(!r)return;const left=Math.max(0,r.left),right=Math.min(innerWidth,r.right),bottom=Math.min(innerHeight,r.bottom);toast.style.left=(left+right)/2+'px';toast.style.bottom=Math.max(12,innerHeight-bottom+12)+'px';toast.style.maxWidth=Math.max(100,right-left-24)+'px';}
  function show(message,{error=false}={}){clearTimeout(timer);toast.classList.remove('show');toast.textContent=String(message);if(!message)return;const dialog=document.querySelector('dialog[open]');(dialog||document.body).append(toast);toast.classList.add('show');position();timer=setTimeout(()=>toast.classList.remove('show'),error||/失敗|ません|停止|までです/.test(message)?15000:5000);}
  window.addEventListener('resize',position);document.addEventListener('scroll',position,true);document.querySelectorAll('dialog').forEach(dialog=>dialog.addEventListener('close',()=>{document.body.append(toast);position();}));
  return {show};
